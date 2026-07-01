@@ -1,0 +1,17 @@
+{
+  "name": "cloudflare-email-sending",
+  "version": "1.0.0",
+  "description": "Send transactional emails from your workflow using the Cloudflare Email Sending Service",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist --source-map --license licenses.txt",
+    "package": "npm run build"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.1"
+  }
+}

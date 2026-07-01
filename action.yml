@@ -1,0 +1,56 @@
+name: 'Cloudflare Email Sending'
+description: 'Send transactional emails from your workflow using the Cloudflare Email Sending Service'
+author: 'tourcoder'
+
+branding:
+  icon: 'mail'
+  color: 'orange'
+
+inputs:
+  account_id:
+    description: 'Cloudflare Account ID'
+    required: true
+  api_token:
+    description: 'Cloudflare API Token with "Email Sending: Edit" permission'
+    required: true
+  from:
+    description: 'Sender email address (must belong to a domain onboarded for Email Sending)'
+    required: true
+  to:
+    description: 'Recipient email address(es), comma-separated for multiple'
+    required: true
+  subject:
+    description: 'Email subject'
+    required: true
+  html:
+    description: 'HTML body of the email'
+    required: false
+  text:
+    description: 'Plain text body of the email'
+    required: false
+  cc:
+    description: 'CC email address(es), comma-separated'
+    required: false
+  bcc:
+    description: 'BCC email address(es), comma-separated'
+    required: false
+  headers:
+    description: 'Extra email headers as a JSON object string, e.g. {"X-Campaign-ID":"abc123"}'
+    required: false
+  attachments:
+    description: 'Comma-separated local file paths to attach (total size must be under 5 MiB)'
+    required: false
+
+outputs:
+  delivered:
+    description: 'JSON array of recipient addresses that were delivered immediately'
+  permanent_bounces:
+    description: 'JSON array of recipient addresses that permanently bounced'
+  queued:
+    description: 'JSON array of recipient addresses queued for later delivery'
+  raw_response:
+    description: 'Full raw JSON response from the Cloudflare API'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
